@@ -1,0 +1,22 @@
+{
+  "title": "Parametric Radix-16 Prime-Field NTTs, Cyclic and Negacyclic Convolutions, and Circle-Domain FFTs in Pure Lean 4",
+  "description": "Version 1.0.0. Pure-Init Lean 4.37.0 (zero Mathlib, zero sorry, zero native_decide) parametric radix-16 prime-field transforms: Mersenne-31 circle-group DFTs for all m <= 7 (forward, reversal, and dedicated inverse), BabyBear NTTs for all m <= 6 with cyclic and negacyclic polynomial convolutions, and a lab-defined M31 circle FFT for every n <= 29 on the standard twin-coset domain with low-degree extension and vanishing polynomial theorems (no claim about the Circle-STARK protocol, FRI, Stwo, or any external library). Dual-ISA verified across x86_64 and aarch64 with fresh leanchecker replay, mutation suites, and executable differentials up to N = 2^20. Priority is unassessed.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Crick, Keven",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0005-1705-5205"
+    }
+  ],
+  "license": "apache-2.0",
+  "version": "1.0.0",
+  "keywords": [
+    "number-theoretic transform",
+    "Mersenne-31",
+    "BabyBear",
+    "circle FFT",
+    "Lean 4"
+  ]
+}

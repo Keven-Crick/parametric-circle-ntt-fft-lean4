@@ -1,0 +1,131 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[margin=0.90in,top=0.88in,bottom=0.90in,headheight=19pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{xurl}
+\usepackage[
+  colorlinks=true,
+  linkcolor=NavyAccent,
+  citecolor=TealAccent,
+  urlcolor=NavyAccent,
+  pdftitle={Parametric Radix-16 Prime-Field NTTs, Cyclic and Negacyclic Convolutions, and Circle-Domain FFTs in Pure Lean 4},
+  pdfauthor={Keven Crick},
+  pdfsubject={Mersenne-31, BabyBear, Parametric Radix-16 NTT, Circle FFT, Low-Degree Extension, Pure-Init Lean 4}
+]{hyperref}
+\emergencystretch=2.6em
+
+\definecolor{NavyAccent}{HTML}{1B3B6F}
+\definecolor{TealAccent}{HTML}{0F766E}
+\definecolor{AmberAccent}{HTML}{B45309}
+\definecolor{SlateText}{HTML}{334155}
+\definecolor{TintAmber}{HTML}{FEF7EC}
+\definecolor{RowShade}{HTML}{F8FAFC}
+
+\titleformat{\section}{\large\bfseries\color{NavyAccent}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{SlateText}}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{11pt plus 3pt minus 2pt}{5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3.5pt plus 1pt}
+
+\captionsetup{font=small,labelfont={bf,color=NavyAccent},skip=6pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{SlateText}\textit{Parametric Prime-Field NTTs, Convolutions, and Circle-Domain FFTs in Lean 4}}
+\fancyhead[R]{\footnotesize\color{SlateText}Version 1.0.0 --- December 2026}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{NavyAccent!35}\leaders\hrule height \headrulewidth\hfill}}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+
+\newtcolorbox{epistemicbox}[1]{
+  colback=TintAmber,
+  colframe=AmberAccent!75,
+  fonttitle=\bfseries\small,
+  title={#1},
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  boxrule=0.6pt,arc=2pt
+}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\LeanTag}{\textsf{\scriptsize\color{NavyAccent}[Dual-ISA Lean]}}
+
+\begin{document}
+
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{NavyAccent} Parametric Radix-16 Prime-Field NTTs, Cyclic and Negacyclic Convolutions,\\[4pt]
+  and Circle-Domain FFTs in Pure Lean 4}\\[11pt]
+  {\large\bfseries Keven Crick}\\[4pt]
+  {\small Independent Researcher \quad $\cdot$ \quad \texttt{kevencrick@icloud.com} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0009-0005-1705-5205}{\texttt{0009-0005-1705-5205}}}\\[5pt]
+  {\footnotesize Version \texttt{1.0.0} \quad $\cdot$ \quad December 20, 2026 \quad $\cdot$ \quad License: Apache-2.0 \quad $\cdot$ \quad Pure \texttt{Lean~4.37.0} (\texttt{Init} only)}
+\end{center}
+\vspace{6pt}
+
+\begin{abstract}
+\noindent
+Extending an earlier $256$-point table-free companion~\cite{Crick2026tablefree} on top of an unmodified dependency-free \texttt{Lean~4.37.0}~\cite{MouraUllrich2021} radix-$16$ base (\texttt{Init} only, zero \texttt{Mathlib}, zero \texttt{sorry}, zero \texttt{native\_decide}), this release certifies three parametric prime-field transform families~\cite{CooleyTukey1965,Habock2024circle} across both \texttt{x86\_64} and \texttt{aarch64} with fresh \texttt{leanchecker -{}-fresh} replay, byte-identical cross-ISA \texttt{pp.all} freezes, semantic/structural mutation suites, and executable differential cross-checks up to $N = 2^{20}$: (1)~parametric radix-$16$ Mersenne-31 circle-group DFTs over $\F_{2^{31}-1}[i]$ for every $m \le 7$ ($N = 16^m \le 2^{28}$), covering forward, reversal-inverse, and dedicated conjugate-twiddle inverse networks; (2)~parametric radix-$16$ BabyBear NTTs ($p = 2^{31} - 2^{27} + 1$) for every $m \le 6$ ($N = 16^m \le 2^{24}$), covering forward, reversal, and dedicated inverses plus cyclic and negacyclic polynomial convolutions; and (3)~a lab-defined circle FFT over $\F_{2^{31}-1}$ on the standard twin-coset domain for every $n \le 29$ (two-way inversion, $2^{n+1}$ unscaled-butterfly scale identity, low-degree extension, and vanishing polynomial). \textbf{Priority is unassessed.}
+\end{abstract}
+
+\begin{epistemicbox}{Dual-ISA Verification Status and Strict Scope Disclaimer}
+\small
+\begin{itemize}[leftmargin=1.4em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Dual-ISA Verification \LeanTag:} Every family in Table~\ref{tab:param} passed clean builds on both \texttt{x86\_64} and \texttt{aarch64} with official \texttt{Lean~4.37.0}, full \texttt{leanchecker -{}-fresh} replay of the transitive module chain on both architectures, strictly standard axioms $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$, byte-identical cross-ISA \texttt{pp.all} statement freezes, non-vacuity probes, and $100\%$ expected mutation kills and positive controls, plus dual-ISA executable differential checks against schoolbook / reference oracles up to $N = 2^{20}$.
+  \item \textbf{Exact Scope Disclaimer:} The circle-domain modules prove properties of a \emph{self-contained, lab-defined circle FFT, low-degree extension, and vanishing polynomial} on the stated standard twin-coset domain over $\F_{2^{31}-1}$; \textbf{no claim is made about the Circle-STARK protocol, FRI, Stwo, any external prover library, or hardware runtime}. Dated December~20, 2026 comparison; \textbf{priority is unassessed}.
+\end{itemize}
+\end{epistemicbox}
+
+\section{Verified Parametric Families}
+\label{sec:families}
+
+\begin{table}[!htbp]
+\centering
+\caption{Summary of dual-ISA verified pure-\texttt{Init} \texttt{Lean~4.37.0} gates bundled in this release ($44$ Lean source modules, $591$ audited public theorems in \texttt{Audit.lean}).}
+\label{tab:param}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\textwidth}{@{}llrl>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Family / Gate} & \textbf{Field / Domain} & \textbf{Range} & \textbf{\texttt{pp.all} SHA} & \textbf{Certified Statements \& Controls} \\
+\midrule
+M31 Parametric DFT & $\F_{2^{31}-1}[i]$ circle & $m \le 7$ ($N \le 2^{28}$) & \texttt{fe9a9440\ldots} & Forward, reversal inv (\texttt{9770b02e\ldots}), dedicated inv (\texttt{26f498f9\ldots}); diff $16..2^{20}$ \\
+\rowcolor{RowShade}
+BabyBear Parametric NTT & $\Z / (15 \cdot 2^{27} + 1)\Z$ & $m \le 6$ ($N \le 2^{24}$) & \texttt{5a2bbae0\ldots} & Forward, reversal \& dedicated invs; dual-ISA diff $16..2^{20}$ \\
+BabyBear Conv \& Negacyclic & $\Z / (15 \cdot 2^{27} + 1)\Z$ & $m \le 6$ & (5/5 PASS) & Cyclic \& negacyclic convolution theorems; schoolbook diffs PASS \\
+\rowcolor{RowShade}
+Circle-FFT Parametric-$n$ & $\F_{2^{31}-1}$ twin coset & $n \le 29$ & \texttt{b15c0bb0\ldots} & \nolinkurl{goodC_std}, \nolinkurl{fftStd_inv}, \nolinkurl{fftStd_left}, \nolinkurl{fftUStd_eq}, \nolinkurl{D256_eq_std}; $9/9$ mutants \\
+Circle LDE \& Vanishing Poly & $\F_{2^{31}-1}$ twin coset & $n \le 29$ & \texttt{0937fac2} / \texttt{7fdcb7dc} & Low-degree extension (19-mod fresh) \& vanishing poly (20-mod fresh) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Structural Highlights}
+\label{sec:highlights}
+
+\begin{enumerate}[leftmargin=1.6em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Shared Field-Agnostic Radix-16 Index Recursion:} Both M31 ($m \le 7$, circle order $2^{31}$) and BabyBear ($m \le 6$, $2$-adicity $27$) share the same inductive digit-reversal and $16^m$ sum recursion, instantiating concrete $N = 256$, $4{,}096$, and $2^{20}$ theorems without dense tables.
+  \item \textbf{Hypothesis-Free Standard Twin-Coset Circle Domain ($n \le 29$):} Proving Fermat's little theorem for $p = 2^{31} - 1$, $y^2 = 1 \implies y = \pm 1$, and circle-group exponent injectivity below $2^{31}$ eliminates kernel \texttt{decide} checks on the $N = 256$ bridge (\nolinkurl{D256_eq_std}) and extends inversion, $2^{n+1}$ unscaled-butterfly scaling, low-degree extension, and vanishing-polynomial identities to every $n \le 29$.
+\end{enumerate}
+
+{\footnotesize
+\bibliographystyle{plain}
+\bibliography{references}
+}
+
+\end{document}

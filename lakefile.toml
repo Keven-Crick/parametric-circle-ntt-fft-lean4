@@ -1,0 +1,122 @@
+name = "ParametricCircleNTT"
+defaultTargets = ["ZKFieldOMMA", "ZKFieldOMMAM31ParamLInv", "ZKFieldOMMAM31ParamINet", "ZKFieldOMMABBNc", "ZKFieldOMMAM31CircleVan"]
+
+[[lean_lib]]
+name = "ZKFieldOMMA"
+
+[[lean_lib]]
+name = "ZKFieldOMMABB256InvDefs"
+
+[[lean_lib]]
+name = "ZKFieldOMMABBConv"
+
+[[lean_lib]]
+name = "ZKFieldOMMABBConvExp"
+
+[[lean_lib]]
+name = "ZKFieldOMMABBConvNet"
+
+[[lean_lib]]
+name = "ZKFieldOMMABBNc"
+
+[[lean_lib]]
+name = "ZKFieldOMMABBNcExp"
+
+[[lean_lib]]
+name = "ZKFieldOMMABBParamGeo"
+
+[[lean_lib]]
+name = "ZKFieldOMMABBParamINet"
+
+[[lean_lib]]
+name = "ZKFieldOMMABBParamInv"
+
+[[lean_lib]]
+name = "ZKFieldOMMABBParamNet"
+
+[[lean_lib]]
+name = "ZKFieldOMMABBParamRoots"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256CPow"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256Defs"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256Geo"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C256Pow"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31C4096Defs"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleBridge"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleDefs"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleDomain"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleExt"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleFFT16"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleFermat"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGen1"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGen2"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGen3"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGen4"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGen5"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleGroup"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleLin"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleScale"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31CircleVan"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31ParamGeo"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31ParamIKernel"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31ParamINet"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31ParamIndex"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31ParamInv"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31ParamLInv"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31ParamNet"
+
+[[lean_lib]]
+name = "ZKFieldOMMAM31ParamRoots"

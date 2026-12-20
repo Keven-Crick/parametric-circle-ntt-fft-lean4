@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 library or paper, please cite it as below."
+type: software
+title: "Parametric Radix-16 Prime-Field NTTs, Cyclic and Negacyclic Convolutions, and Circle-Domain FFTs in Pure Lean 4"
+version: 1.0.0
+date-released: 2026-12-20
+license: Apache-2.0
+repository-code: "https://github.com/Keven-Crick/parametric-circle-ntt-fft-lean4"
+authors:
+  - family-names: Crick
+    given-names: Keven
+    orcid: "https://orcid.org/0009-0005-1705-5205"
+    email: "kevencrick@icloud.com"
+    affiliation: "Independent Researcher"
+keywords:
+  - number-theoretic transform
+  - Mersenne-31
+  - BabyBear
+  - circle FFT
+  - Lean 4
