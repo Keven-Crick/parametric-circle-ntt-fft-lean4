@@ -4,6 +4,7 @@ type: software
 title: "Parametric Radix-16 Prime-Field NTTs, Cyclic and Negacyclic Convolutions, and Circle-Domain FFTs in Pure Lean 4"
 version: 1.0.0
 date-released: 2026-12-20
+doi: "10.5281/zenodo.25440585"
 license: Apache-2.0
 repository-code: "https://github.com/Keven-Crick/parametric-circle-ntt-fft-lean4"
 authors:

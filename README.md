@@ -1,10 +1,11 @@
 # Parametric Radix-16 Prime-Field NTTs, Convolutions, and Circle-Domain FFTs in Pure Lean 4
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25440585.svg)](https://doi.org/10.5281/zenodo.25440585)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Lean 4.37.0](https://img.shields.io/badge/Lean-4.37.0%20(Init%20only)-1B3B6F.svg)](lean-toolchain)
 
 **Author:** Keven Crick (`kevencrick@icloud.com`, ORCID: [0009-0005-1705-5205](https://orcid.org/0009-0005-1705-5205))  
-**Version:** `1.0.0` (December 20, 2026)  
+**Version:** `1.0.0` (December 20, 2026) · **Zenodo DOI:** [`10.5281/zenodo.25440585`](https://doi.org/10.5281/zenodo.25440585) (Concept DOI: [`10.5281/zenodo.25440584`](https://doi.org/10.5281/zenodo.25440584))  
 **Paper:** [`paper/main.pdf`](paper/main.pdf)  
 **Companion Release:** Extends [`table-free-prime-ntt-lean4`](https://doi.org/10.5281/zenodo.25428349) from fixed $N = 256$ to full parametric families in pure-`Init` `Lean 4.37.0` (zero `Mathlib`, zero `sorry`, zero `native_decide`).  
 **Scope Disclaimer & Priority:** The circle-domain modules prove properties of a **lab-defined circle FFT, low-degree extension, and vanishing polynomial** on the standard twin-coset domain over $\mathbb{F}_{2^{31}-1}$; **no claim is made about the Circle-STARK protocol, FRI, Stwo, any external prover library, or hardware runtime**. **Priority is unassessed** (dated December 20, 2026 comparison).
